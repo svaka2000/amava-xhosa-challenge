@@ -37,7 +37,7 @@ export function createRound4(host: RoundHost): Round {
   const root = el("section", { class: "round", "aria-labelledby": "r4-title" });
   root.appendChild(el("div", { class: "round__head" }, [
     el("div", {}, [
-      el("div", { class: "round__num" }, ["Round 4 of 5"]),
+      el("div", { class: "round__num" }, ["Round 4 of 6"]),
       el("h2", { id: "r4-title", class: "round__title" }, ["Resistance Match"]),
     ]),
     el("p", { class: "round__prompt" }, [

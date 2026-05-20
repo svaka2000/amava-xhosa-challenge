@@ -77,9 +77,10 @@ describe("game store", () => {
     s.completeRound(); // 2 → 3
     s.completeRound(); // 3 → 4
     s.completeRound(); // 4 → 5
-    s.completeRound(); // 5 → final
+    s.completeRound(); // 5 → 6
+    s.completeRound(); // 6 → final
     expect(s.get().phase).toBe("final");
-    expect(s.get().completed).toEqual([1, 2, 3, 4, 5]);
+    expect(s.get().completed).toEqual([1, 2, 3, 4, 5, 6]);
   });
 
   it("resetGame returns to setup but keeps preferences", () => {

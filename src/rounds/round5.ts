@@ -42,7 +42,7 @@ export function createRound5(host: RoundHost): Round {
   const root = el("section", { class: "round", "aria-labelledby": "r5-title" });
   root.appendChild(el("div", { class: "round__head" }, [
     el("div", {}, [
-      el("div", { class: "round__num" }, ["Round 5 of 5"]),
+      el("div", { class: "round__num" }, ["Round 5 of 6"]),
       el("h2", { id: "r5-title", class: "round__title" }, ["Decode the Beads"]),
     ]),
     el("p", { class: "round__prompt" }, [

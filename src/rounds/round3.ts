@@ -23,7 +23,7 @@ export function createRound3(host: RoundHost): Round {
   const root = el("section", { class: "round", "aria-labelledby": "r3-title" });
   root.appendChild(el("div", { class: "round__head" }, [
     el("div", {}, [
-      el("div", { class: "round__num" }, ["Round 3 of 5"]),
+      el("div", { class: "round__num" }, ["Round 3 of 6"]),
       el("h2", { id: "r3-title", class: "round__title" }, ["Build the Umzi"]),
     ]),
     el("p", { class: "round__prompt" }, [

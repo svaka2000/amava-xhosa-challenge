@@ -1002,6 +1002,157 @@ button {
 .beadwork__pickcard[data-state="correct"] { background: var(--ok); color: var(--bead-white); }
 .beadwork__pickcard[data-state="wrong"]   { background: color-mix(in srgb, var(--wrong) 25%, var(--bead-white)); }
 
+/* ─── Round 6: Pronounce It ─────────────────────────────────────────── */
+.pron {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-3);
+  flex: 1;
+  min-height: 0;
+}
+
+.pron__progress {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.pron__dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--ground-deep);
+  border: 2px solid var(--ink);
+}
+
+.pron__dot[data-state="done"]    { background: var(--bead-gold); }
+.pron__dot[data-state="current"] { background: var(--bead-red);  border-color: var(--bead-red); }
+
+.pron__stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--gap-2);
+  background: var(--bead-white);
+  border: var(--line);
+  border-radius: var(--r-l);
+  padding: var(--gap-3) var(--gap-4);
+  box-shadow: var(--shadow-card);
+  text-align: center;
+}
+
+.pron__counter {
+  font-size: var(--t-s);
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.pron__word {
+  font-size: clamp(3rem, 9vw, 8rem);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: var(--ink);
+  /* The pronunciation word is the headline of the screen. */
+  padding: var(--gap-1) 0;
+}
+
+.pron__hint {
+  margin: 0;
+  font-size: var(--t-l);
+  color: var(--ink-soft);
+  font-weight: 700;
+}
+
+.pron__reveal-btn {
+  align-self: center;
+  margin-top: var(--gap-1);
+}
+
+.pron__answer {
+  width: 100%;
+  max-width: 920px;
+  background: var(--panel);
+  color: var(--bead-white);
+  border-radius: var(--r-m);
+  padding: var(--gap-3);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-2);
+  border-left: 8px solid var(--bead-gold);
+  animation: reveal-in var(--t-base) var(--ease-out);
+}
+
+.pron__pron {
+  font-size: var(--t-xxl);
+  font-weight: 900;
+  color: var(--bead-gold);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+.pron__meaning {
+  margin: 0;
+  font-size: var(--t-l);
+  line-height: 1.35;
+}
+
+.pron__click {
+  margin: 0;
+  font-size: var(--t-m);
+  background: rgba(255,255,255,0.06);
+  padding: var(--gap-2);
+  border-radius: var(--r-s);
+  border-left: 4px solid var(--bead-blue);
+}
+
+.pron__award {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap-1);
+  align-items: center;
+}
+
+/* ─── Setup screen candy prize banner ───────────────────────────────── */
+.setup__prize {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-2);
+  background: var(--bead-gold);
+  color: var(--ink);
+  border: var(--line);
+  border-radius: var(--r-m);
+  padding: var(--gap-2) var(--gap-3);
+  box-shadow: var(--shadow-card);
+  font-size: var(--t-m);
+}
+
+.setup__prize-emoji {
+  font-size: var(--t-xl);
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+/* ─── Final-screen candy reminder ───────────────────────────────────── */
+.final__candy {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gap-1);
+  background: var(--bead-gold);
+  color: var(--ink);
+  border: var(--line);
+  border-radius: var(--r-pill);
+  padding: var(--gap-1) var(--gap-3);
+  font-weight: 800;
+  font-size: var(--t-l);
+  box-shadow: var(--shadow-card);
+}
+
 /* Responsive: laptop fallback. */
 @media (max-width: 900px) {
   .beadwork, .umzi, .resist {

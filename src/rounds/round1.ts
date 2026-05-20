@@ -36,7 +36,7 @@ export function createRound1(host: RoundHost): Round {
   // Head
   const head = el("div", { class: "round__head" }, [
     el("div", {}, [
-      el("div", { class: "round__num" }, ["Round 1 of 5"]),
+      el("div", { class: "round__num" }, ["Round 1 of 6"]),
       el("h2", { id: "r1-title", class: "round__title" }, ["The Timeline"]),
     ]),
     el("p", { class: "round__prompt" }, [

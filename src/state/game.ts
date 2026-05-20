@@ -9,7 +9,7 @@
  * calls listeners. A separate `persistence` helper handles localStorage.
  */
 
-export const ALL_ROUNDS = [1, 2, 3, 4, 5] as const;
+export const ALL_ROUNDS = [1, 2, 3, 4, 5, 6] as const;
 export type RoundId = (typeof ALL_ROUNDS)[number];
 
 export interface Team {

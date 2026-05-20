@@ -11,11 +11,20 @@ export function renderFinal(teams: Team[], onPlayAgain: () => void): HTMLElement
   const wrap = el("section", { class: "final", "aria-labelledby": "final-title" });
   const inner = el("div", { class: "final__inner" });
 
+  const winner = ranked[0];
+  const isTie = ranked.length > 1 && ranked[1]!.score === ranked[0]!.score;
+
   inner.append(
     el("p", { style: "margin: 0; font-weight: 900; letter-spacing: 0.1em; color: var(--ink-soft);" }, ["AMAVA — END OF GAME"]),
     el("h1", { id: "final-title", class: "final__h" }, ["Well argued."]),
     el("p", { style: "margin:0; font-size: var(--t-l); max-width: 50ch;" }, [
-      "Five rounds, real evidence, real reasoning. You argued your way to understanding the Xhosa unit — wars, sources, structure, resistance, and the language of beads. That's the work.",
+      "Six rounds, real evidence, real reasoning. You argued your way to understanding the Xhosa unit — wars, sources, structure, resistance, the language of beads, and the language itself. That's the work.",
+    ]),
+    el("div", { class: "final__candy" }, [
+      "🍬 ",
+      isTie || !winner
+        ? "Top teams — split the candy!"
+        : `Candy goes to ${winner.name} →`,
     ]),
   );
 

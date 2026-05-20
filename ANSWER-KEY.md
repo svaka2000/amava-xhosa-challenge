@@ -196,6 +196,37 @@ Three options appear. **The correct answer is Piece B.**
 
 ---
 
+## Round 6 — Pronounce It
+
+The host shows each Xhosa word full-screen. Class raises hands to try
+saying it. Whoever gets it right out loud earns a piece of candy
+(handed out in person). The host clicks **Reveal pronunciation →** to
+show the phonetic spelling and meaning, then may award the team a
+point.
+
+| # | Word | Pronounce as | Meaning | Click? |
+| - | ---- | ------------ | ------- | ------ |
+| 1 | **Amava** | a-MAH-vah | "Experience" / accumulated knowledge — the name of this game. | — |
+| 2 | **isiXhosa** | ee-see-KOH-suh | The Xhosa language. ~8M speakers in South Africa. | 'X' is a lateral click (the "tsk" horse-call sound). Anglicized as [Koh-suh]. |
+| 3 | **Ubuntu** | oo-BOON-too | "I am because we are." | — |
+| 4 | **Umkhonto we Sizwe** | oom-KAWN-toh weh SEE-zweh | "Spear of the Nation" — armed wing of the ANC (1961). | — |
+| 5 | **Maqoma** | ma-KOH-ma | Xhosa chief, Frontier Wars resistance leader. | 'q' is an alveolar click — sharp "tock" snap. Anglicized as 'k'. |
+| 6 | **imbongi** | im-BOHN-gee | A praise poet. | — |
+| 7 | **isibongo** | ee-see-BOHN-goh | A praise poem (what an imbongi recites). | — |
+| 8 | **intsomi** | in-TSOH-mee | A folktale, passed orally. | — |
+| 9 | **umxhentco** | oom-KEN-tsoh | A traditional Xhosa dance. | 'xh' is an aspirated lateral click. |
+| 10 | **umzi** | OOM-zee | A homestead (the family unit; see Round 3). | — |
+
+### What's a "click consonant"?
+
+Xhosa has three click consonants — **c** (dental), **q** (alveolar),
+**x** (lateral) — each with aspirated and voiced variants. They sound
+like English "tsk", "tock", and a sideways "tsk" respectively. Don't
+penalize the class for not getting clicks right on first try; getting
+the rhythm and stress of the word counts.
+
+---
+
 ## Quick reference card (print this if you want)
 
 ```
@@ -214,4 +245,10 @@ R4 RESISTANCE     Frontier Wars → Anti-colonial + Maqoma
                   1990 release  → Negotiated     + Mandela
 R5 BEADWORK       Decode: top=Purity, 2nd=Spirituality, mid=Growth, bot=Ancestors
                   Identity match: PIECE B
+R6 PRONOUNCE      Amava·a-MAH-vah   isiXhosa·ee-see-KOH-suh
+                  Ubuntu·oo-BOON-too  MK·oom-KAWN-toh weh SEE-zweh
+                  Maqoma·ma-KOH-ma   imbongi·im-BOHN-gee
+                  isibongo·ee-see-BOHN-goh   intsomi·in-TSOH-mee
+                  umxhentco·oom-KEN-tsoh   umzi·OOM-zee
+PRIZE             🍬 Top team wins candy. R6 earns instant candy per word.
 ```

@@ -7,7 +7,7 @@ History unit on the Xhosa people. One screen, displayed at the front of
 the room; one host driving the keyboard; the whole class — split into
 2–10 teams — argues, drags, sorts, and learns out loud.
 
-**Five rounds, ~8–10 minutes each, fits inside one class period.**
+**Six rounds, ~6–10 minutes each, fits inside one class period.**
 
 | Round | Mode | AP-skill |
 | ----- | ---- | -------- |
@@ -16,6 +16,7 @@ the room; one host driving the keyboard; the whole class — split into
 | 3. Build the Umzi | Drag tiles into the Xhosa social hierarchy | Structural reasoning |
 | 4. Resistance Match | Match movements → strategies → figures | Comparative analysis |
 | 5. Decode the Beads | Read beadwork as a symbolic language | Symbolic literacy |
+| 6. Pronounce It | Class says ten Xhosa terms aloud; host reveals the phonetic | Language engagement |
 
 ---
 
@@ -87,12 +88,20 @@ English, what to put on a card.
 
 ```
 src/content/
-  round1-timeline.ts      Events + dates + "why this is here" notes
-  round2-distortions.ts   Statement triplets (2 truths + 1 distortion)
-  round3-structure.ts     Hierarchy tiles + correct tier + notes
-  round4-resistance.ts    Anchors + strategies + figures + contrasts
-  round5-beadwork.ts      Bead legend + decode piece + identity pieces
+  round1-timeline.ts        Events + dates + "why this is here" notes
+  round2-distortions.ts     Statement triplets (2 truths + 1 distortion)
+  round3-structure.ts       Hierarchy tiles + correct tier + notes
+  round4-resistance.ts      Anchors + strategies + figures + contrasts
+  round5-beadwork.ts        Bead legend + decode piece + identity pieces
+  round6-pronunciation.ts   Xhosa words + anglicized phonetics + meanings
 ```
+
+### Candy prize
+
+The setup screen and final screen both display a candy banner. To change
+the prize text (or remove the banner entirely), edit the
+`setup__prize` block in [`src/components/setup.ts`](src/components/setup.ts)
+and the `final__candy` line in [`src/components/finalScreen.ts`](src/components/finalScreen.ts).
 
 ### Examples
 

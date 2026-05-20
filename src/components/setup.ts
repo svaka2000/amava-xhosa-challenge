@@ -18,7 +18,21 @@ export function renderSetup(store: GameStore, onStart: () => void): HTMLElement 
   );
   card.appendChild(
     el("p", { class: "setup__subtitle" }, [
-      "A class review game for the Xhosa unit — five rounds, played together at the front of the room.",
+      "A class review game for the Xhosa unit — six rounds, played together at the front of the room.",
+    ]),
+  );
+
+  // Candy prize banner. The host can swap out the prize by editing this line.
+  card.appendChild(
+    el("div", { class: "setup__prize" }, [
+      el("span", { class: "setup__prize-emoji", "aria-hidden": "true" }, ["🍬"]),
+      el("div", {}, [
+        el("strong", {}, ["Top team wins candy at the end of the game."]),
+        el("br"),
+        el("span", { style: "font-weight: 500;" }, [
+          "Round 6 (Pronounce It) also earns instant candy: get the Xhosa word right out loud, take a piece.",
+        ]),
+      ]),
     ]),
   );
 
@@ -118,6 +132,7 @@ function roundName(r: number): string {
     case 3: return "Umzi";
     case 4: return "Resistance";
     case 5: return "Beadwork";
+    case 6: return "Pronounce";
     default: return "";
   }
 }

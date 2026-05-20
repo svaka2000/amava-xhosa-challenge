@@ -36,7 +36,7 @@ export function createRound2(host: RoundHost): Round {
   const root = el("section", { class: "round", "aria-labelledby": "r2-title" });
   root.appendChild(el("div", { class: "round__head" }, [
     el("div", {}, [
-      el("div", { class: "round__num" }, ["Round 2 of 5"]),
+      el("div", { class: "round__num" }, ["Round 2 of 6"]),
       el("h2", { id: "r2-title", class: "round__title" }, ["Two Truths and a Distortion"]),
     ]),
     el("p", { class: "round__prompt" }, [
