@@ -12,12 +12,20 @@ describe("game store", () => {
     expect(s.get().teams).toHaveLength(3);
   });
 
-  it("clamps configureTeams to [2,4]", () => {
+  it("clamps configureTeams to [2,10]", () => {
     const s = createGameStore(makeInitialState());
     s.configureTeams(1);
     expect(s.get().teams).toHaveLength(2);
     s.configureTeams(99);
-    expect(s.get().teams).toHaveLength(4);
+    expect(s.get().teams).toHaveLength(10);
+  });
+
+  it("supports any team count in the 2-10 range", () => {
+    for (let n = 2; n <= 10; n++) {
+      const s = createGameStore(makeInitialState());
+      s.configureTeams(n);
+      expect(s.get().teams).toHaveLength(n);
+    }
   });
 
   it("honors team names", () => {

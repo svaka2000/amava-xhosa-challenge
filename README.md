@@ -5,7 +5,7 @@
 A projector-friendly, class-played review game for a 10th-grade AP World
 History unit on the Xhosa people. One screen, displayed at the front of
 the room; one host driving the keyboard; the whole class — split into
-2–4 teams — argues, drags, sorts, and learns out loud.
+2–10 teams — argues, drags, sorts, and learns out loud.
 
 **Five rounds, ~8–10 minutes each, fits inside one class period.**
 
@@ -49,7 +49,7 @@ foundation.
 ## How to host a class
 
 1. Plug a laptop into the projector. Open the game.
-2. On the setup screen, pick **2–4 teams**, type team names, and start.
+2. On the setup screen, pick **2–10 teams**, type team names, and start.
 3. The class plays as a group; one person (you, or a student host) drives.
 4. After each correct placement / pick, click a team's **+1** to credit
    the team that argued the right answer. (Skip if no team led.)

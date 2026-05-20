@@ -33,7 +33,19 @@ export interface GameState {
 
 const STORAGE_KEY = "amava.state.v1";
 
-export const TEAM_PALETTE = ["c1", "c2", "c3", "c4"] as const;
+/**
+ * Display palette for team chips. 10 visually distinct colors — kept in
+ * step with `.score--cN` rules in app.css and the `--team-N` custom
+ * properties in tokens.css. Each entry covers one team slot 1..10.
+ */
+export const TEAM_PALETTE = [
+  "c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8", "c9", "c10",
+] as const;
+
+/** Maximum number of teams supported by the setup screen. */
+export const MAX_TEAMS = 10;
+/** Minimum (a game with 1 team has nothing to argue about). */
+export const MIN_TEAMS = 2;
 
 export function makeInitialState(): GameState {
   return {
@@ -125,7 +137,7 @@ export function createGameStore(initial?: GameState): GameStore {
       return () => listeners.delete(fn);
     },
     configureTeams(count, names) {
-      const clamped = Math.max(2, Math.min(4, Math.floor(count)));
+      const clamped = Math.max(MIN_TEAMS, Math.min(MAX_TEAMS, Math.floor(count)));
       const teams: Team[] = [];
       for (let i = 0; i < clamped; i++) {
         teams.push({

@@ -33,16 +33,27 @@ export function renderHostBar(store: GameStore, h: HostBarHandlers): HTMLElement
   resetRound.addEventListener("click", h.onResetRound);
   flow.append(advance, resetRound);
 
-  // Score adjust per team — compact triplet (- name +) per team
-  const scoreAdjust = el("div", { class: "hostbar__group", "aria-label": "Adjust scores" });
+  // Score adjust per team — compact triplet (- chip +) per team.
+  // With many teams this group wraps onto its own line (flex-wrap on .hostbar).
+  // To keep widths predictable at 10 teams we drop the team name on hover-titles
+  // and show only a colored chip + score-relative buttons; the full name is in
+  // the title attribute and visible in the scoreboard above.
+  const scoreAdjust = el("div", { class: "hostbar__group hostbar__group--scores", "aria-label": "Adjust scores" });
+  const many = s.teams.length > 6;
   s.teams.forEach((t, i) => {
     const block = el("div", {
-      style: "display:inline-flex;align-items:center;gap:4px;padding:2px 6px;border-radius: 999px;background: rgba(255,255,255,0.05);"
+      style: "display:inline-flex;align-items:center;gap:3px;padding:2px 5px;border-radius: 999px;background: rgba(255,255,255,0.06);",
+      title: t.name,
     });
-    const minus = el("button", { class: "btn btn--icon btn--ghost", title: `–1 for ${t.name}`, type: "button", style: "padding: 0.3em 0.6em;font-size: var(--t-s);" }, ["−"]);
-    const swatch = el("span", { style: `display:inline-block;width:12px;height:12px;border-radius:999px;border:2px solid #fff;background: var(--bead-${["red","blue","green","gold"][i] ?? "gold"});`, "aria-hidden": "true" });
-    const label = el("span", { style: "font-weight:800;font-size: var(--t-s);min-width:3.5em;text-align:center;" }, [t.name]);
-    const plus = el("button", { class: "btn btn--icon btn--ghost", title: `+1 for ${t.name}`, type: "button", style: "padding: 0.3em 0.6em;font-size: var(--t-s);" }, ["+"]);
+    const minus = el("button", { class: "btn btn--icon btn--ghost", title: `–1 for ${t.name}`, type: "button", style: "padding: 0.25em 0.5em;font-size: var(--t-s);" }, ["−"]);
+    const swatch = el("span", {
+      style: `display:inline-block;width:12px;height:12px;border-radius:999px;border:2px solid #fff;background: var(--team-${i + 1});`,
+      "aria-hidden": "true",
+    });
+    const label = el("span", {
+      style: `font-weight:800;font-size: var(--t-s);min-width:${many ? "1.6em" : "3.5em"};text-align:center;`,
+    }, [many ? String(i + 1) : t.name]);
+    const plus = el("button", { class: "btn btn--icon btn--ghost", title: `+1 for ${t.name}`, type: "button", style: "padding: 0.25em 0.5em;font-size: var(--t-s);" }, ["+"]);
     minus.addEventListener("click", () => store.adjustScore(t.id, -1));
     plus.addEventListener("click", () => store.adjustScore(t.id, +1));
     block.append(minus, swatch, label, plus);

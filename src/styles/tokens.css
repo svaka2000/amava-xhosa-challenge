@@ -17,6 +17,21 @@
   --bead-black:  #1a1a1a;   /* married status, maturity */
   --bead-gold:   #d8a13b;   /* accent — non-symbolic, used sparingly */
 
+  /* Team chip palette — 10 visually distinct colors. First four reuse
+   * the symbolic beadwork palette; teams 5-10 are non-symbolic so that
+   * the meanings of red/blue/green/gold are not arbitrarily extended
+   * to a sixth student team. */
+  --team-1:  var(--bead-red);
+  --team-2:  var(--bead-blue);
+  --team-3:  var(--bead-green);
+  --team-4:  var(--bead-gold);
+  --team-5:  #6b3aa0;       /* purple */
+  --team-6:  #d8651e;       /* orange */
+  --team-7:  #2a8a8d;       /* teal */
+  --team-8:  #c44a8d;       /* pink */
+  --team-9:  #6b4a2b;       /* brown */
+  --team-10: #4a5568;       /* slate */
+
   /* Surfaces. Warm cream ground; deep neutral panel. */
   --ground:      #efe6d3;
   --ground-deep: #e6d9bd;

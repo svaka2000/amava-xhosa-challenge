@@ -5,10 +5,16 @@ import { TEAM_PALETTE } from "../state/game";
 /**
  * Renders the persistent scoreboard. Big, high-contrast, no per-screen
  * variants. Every round shows the same scoreboard so the class always
- * knows where they stand.
+ * knows where they stand. With many teams (>5), the board switches to a
+ * dense layout so all teams stay visible in one or two rows.
  */
 export function renderScoreboard(teams: Team[], lastChange: { teamId: string; at: number } | null): HTMLElement {
-  const board = el("section", { class: "scoreboard", "aria-label": "Team scores" });
+  const dense = teams.length > 5;
+  const board = el("section", {
+    class: "scoreboard",
+    "data-dense": dense ? "true" : "false",
+    "aria-label": "Team scores",
+  });
   teams.forEach((t, i) => {
     const colorClass = `score--${TEAM_PALETTE[i % TEAM_PALETTE.length]}`;
     const row = el("div", { class: `score ${colorClass}` }, [

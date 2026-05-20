@@ -96,16 +96,22 @@ button {
 /* ─── Scoreboard ────────────────────────────────────────────────────── */
 .scoreboard {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-  gap: var(--gap-2);
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: var(--gap-1);
   flex-shrink: 0;
+}
+
+/* When the class has many teams (>5), the scoreboard auto-condenses so
+ * all teams stay visible on one or two rows without crowding the round. */
+.scoreboard[data-dense="true"] {
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
 }
 
 .score {
   background: var(--bead-white);
   border: var(--line);
   border-radius: var(--r-m);
-  padding: 0.5em 0.8em;
+  padding: 0.4em 0.7em;
   box-shadow: var(--shadow-card);
   display: flex;
   align-items: center;
@@ -139,10 +145,16 @@ button {
   border: 3px solid var(--ink);
 }
 
-.score--c1 .score__chip { background: var(--bead-red); }
-.score--c2 .score__chip { background: var(--bead-blue); }
-.score--c3 .score__chip { background: var(--bead-green); }
-.score--c4 .score__chip { background: var(--bead-gold); }
+.score--c1  .score__chip { background: var(--team-1);  }
+.score--c2  .score__chip { background: var(--team-2);  }
+.score--c3  .score__chip { background: var(--team-3);  }
+.score--c4  .score__chip { background: var(--team-4);  }
+.score--c5  .score__chip { background: var(--team-5);  }
+.score--c6  .score__chip { background: var(--team-6);  }
+.score--c7  .score__chip { background: var(--team-7);  }
+.score--c8  .score__chip { background: var(--team-8);  }
+.score--c9  .score__chip { background: var(--team-9);  }
+.score--c10 .score__chip { background: var(--team-10); }
 
 .score__tick {
   position: absolute;
@@ -180,6 +192,16 @@ button {
 
 .hostbar__group + .hostbar__group {
   margin-left: auto;
+}
+
+/* The score-adjust group can grow large when there are many teams. Let it
+ * take its own row and lay out flexibly without pushing the meta group. */
+.hostbar__group--scores {
+  flex-wrap: wrap;
+  flex: 1 1 auto;
+  justify-content: flex-end;
+  max-width: 100%;
+  row-gap: 4px;
 }
 
 .btn {

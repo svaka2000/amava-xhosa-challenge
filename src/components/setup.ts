@@ -1,5 +1,5 @@
 import { el } from "./dom";
-import { ALL_ROUNDS, TEAM_PALETTE, type GameStore } from "../state/game";
+import { ALL_ROUNDS, MAX_TEAMS, MIN_TEAMS, TEAM_PALETTE, type GameStore } from "../state/game";
 
 /**
  * Setup screen — the first thing the host sees. Big controls: team count
@@ -22,11 +22,11 @@ export function renderSetup(store: GameStore, onStart: () => void): HTMLElement 
     ]),
   );
 
-  // Team count toggle
+  // Team count toggle (2 … MAX_TEAMS)
   const teamCountRow = el("div", { class: "setup__row" });
   teamCountRow.appendChild(el("span", { class: "setup__label" }, ["Teams"]));
   const group = el("div", { class: "toggle-group", role: "radiogroup", "aria-label": "Number of teams" });
-  [2, 3, 4].forEach(n => {
+  for (let n = MIN_TEAMS; n <= MAX_TEAMS; n++) {
     const b = el("button", {
       type: "button",
       role: "radio",
@@ -37,7 +37,7 @@ export function renderSetup(store: GameStore, onStart: () => void): HTMLElement 
       rerender();
     });
     group.appendChild(b);
-  });
+  }
   teamCountRow.appendChild(group);
   card.appendChild(teamCountRow);
 
@@ -45,8 +45,11 @@ export function renderSetup(store: GameStore, onStart: () => void): HTMLElement 
   const teamsGrid = el("div", { class: "setup__teams", "aria-label": "Team names" });
   s.teams.forEach((t, i) => {
     const row = el("label", { class: "team-input" });
-    const chip = el("span", { class: "team-input__chip", "aria-hidden": "true",
-      style: `background: var(--bead-${swatchFor(i)});` });
+    const chip = el("span", {
+      class: "team-input__chip",
+      "aria-hidden": "true",
+      style: `background: var(--team-${i + 1});`,
+    });
     const input = el("input", {
       type: "text", value: t.name, "aria-label": `Name for team ${i + 1}`,
       maxlength: "24",
@@ -119,9 +122,6 @@ function roundName(r: number): string {
   }
 }
 
-function swatchFor(i: number): string {
-  return TEAM_PALETTE[i % TEAM_PALETTE.length] === "c1" ? "red"
-       : TEAM_PALETTE[i % TEAM_PALETTE.length] === "c2" ? "blue"
-       : TEAM_PALETTE[i % TEAM_PALETTE.length] === "c3" ? "green"
-       : "gold";
-}
+// swatchFor was removed — team chip colors now come from --team-N
+// custom properties in tokens.css, indexed by team position.
+void TEAM_PALETTE;
