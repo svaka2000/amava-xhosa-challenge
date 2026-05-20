@@ -1,0 +1,21 @@
+{
+  "name": "amava-xhosa-challenge",
+  "version": "1.0.0",
+  "description": "Amava — a projector-friendly classroom review game for a 10th-grade AP World History unit on the Xhosa people.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.4",
+    "vite": "^5.4.2",
+    "vitest": "^2.0.5",
+    "jsdom": "^25.0.0"
+  }
+}

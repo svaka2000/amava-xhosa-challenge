@@ -1,0 +1,80 @@
+/* tokens.css
+ * Design tokens for Amava: The Xhosa Challenge.
+ *
+ * The palette is drawn from the beadwork colors that appear in Round 5
+ * (white, blue, green, red, black) plus a warm neutral ground. This is
+ * intentional: the visual language of the game is the same visual language
+ * the class is learning to read. Geometric accents only — never sacred
+ * imagery as decoration.
+ */
+
+:root {
+  /* Beadwork palette — these are the symbolic colors taught in the unit. */
+  --bead-white:  #f7f3ea;   /* purity */
+  --bead-blue:   #2563b8;   /* immersion in spirituality */
+  --bead-green:  #2f8a4e;   /* growth */
+  --bead-red:    #c63d2f;   /* connection to ancestors */
+  --bead-black:  #1a1a1a;   /* married status, maturity */
+  --bead-gold:   #d8a13b;   /* accent — non-symbolic, used sparingly */
+
+  /* Surfaces. Warm cream ground; deep neutral panel. */
+  --ground:      #efe6d3;
+  --ground-deep: #e6d9bd;
+  --panel:       #20201f;
+  --panel-soft:  #2d2c29;
+  --ink:         #161514;
+  --ink-soft:    #4a463f;
+
+  /* Feedback colors. Doubled with icons/labels — never color-only. */
+  --ok:    var(--bead-green);
+  --warn:  var(--bead-gold);
+  --wrong: var(--bead-red);
+
+  /* Type scale — projector-first. Sized for legibility from 10m. */
+  --t-xxxl: clamp(3rem, 7vw, 6.5rem);
+  --t-xxl:  clamp(2.25rem, 5vw, 4.5rem);
+  --t-xl:   clamp(1.75rem, 3.6vw, 3rem);
+  --t-l:    clamp(1.4rem, 2.4vw, 2.25rem);
+  --t-m:    clamp(1.1rem, 1.6vw, 1.5rem);
+  --t-s:    clamp(0.95rem, 1.2vw, 1.2rem);
+
+  /* Rhythm */
+  --gap-1: 0.5rem;
+  --gap-2: 1rem;
+  --gap-3: 1.5rem;
+  --gap-4: 2.5rem;
+  --gap-5: 4rem;
+
+  /* Radii */
+  --r-s: 8px;
+  --r-m: 14px;
+  --r-l: 22px;
+  --r-pill: 999px;
+
+  /* Borders */
+  --line: 3px solid var(--ink);
+  --line-soft: 2px solid color-mix(in srgb, var(--ink) 35%, transparent);
+
+  /* Shadows — flat-and-tactile. */
+  --shadow-card: 0 4px 0 var(--ink);
+  --shadow-card-press: 0 1px 0 var(--ink);
+  --shadow-pop: 0 10px 30px rgba(0, 0, 0, 0.25);
+
+  /* Motion */
+  --ease-snap: cubic-bezier(.2, .8, .2, 1.2);
+  --ease-out:  cubic-bezier(.2, .7, .3, 1);
+  --t-fast:   140ms;
+  --t-base:   240ms;
+  --t-slow:   420ms;
+
+  /* Focus — always visible, never color-only. */
+  --focus-ring: 0 0 0 4px var(--bead-gold), 0 0 0 6px var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --t-fast: 0ms;
+    --t-base: 0ms;
+    --t-slow: 0ms;
+  }
+}

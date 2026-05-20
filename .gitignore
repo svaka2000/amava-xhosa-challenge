@@ -1,0 +1,9 @@
+node_modules
+dist
+.DS_Store
+*.log
+.vite
+coverage
+# Never check in TS->JS emit artifacts in src; src is TypeScript-only.
+src/**/*.js
+src/**/*.js.map
